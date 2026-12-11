@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLAR CUT // 2026 — Creative Marketing Video Studio</title>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            gallery: '#FAF8F3',
+            ink: '#141413',
+            limePulse: '#C8F902',
+            coralPulse: '#FF5A36',
+            cobaltPulse: '#2B6BFF',
+            lavenderPulse: '#8B5CF6',
+            marigoldPulse: '#FFB800',
+            mintPulse: '#00D285',
+          },
+          boxShadow: {
+            tactile: '0 4px 0 #141413',
+            tactileSm: '0 2px 0 #141413',
+            tactileLg: '0 8px 0 #141413',
+            floating: '0 20px 50px -12px rgba(20, 20, 19, 0.12)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-gallery: #FAF8F3;
+      --ink: #141413;
+      --accent: #C8F902;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-gallery);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      background-image: radial-gradient(#d8d3c8 1px, transparent 1px);
+      background-size: 24px 24px;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tactile Neo-Editorial Borders & Surfaces */
+    .card-editorial {
+      background: #FFFFFF;
+      border: 2px solid #141413;
+      border-radius: 28px;
+      box-shadow: 0 6px 0 #141413;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-tactile {
+      border: 2px solid #141413;
+      box-shadow: 0 3px 0 #141413;
+      transition: all 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-tactile:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 #141413;
+    }
+
+    .btn-tactile:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #141413;
+    }
+
+    /* Vinyl spin animation */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-vinyl {
+      animation: spinSlow 6s linear infinite;
+    }
+    .animate-vinyl-paused {
+      animation: spinSlow 6s linear infinite;
+      animation-play-state: paused;
+    }
+
+    /* Custom range slider */
+    input[type='range'].editorial-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type='range'].editorial-slider::-webkit-slider-runnable-track {
+      height: 14px;
+      border-radius: 999px;
+      background: #EFECE4;
+      border: 2px solid #141413;
+    }
+    input[type='range'].editorial-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--accent, #00D285);
+      border: 2.5px solid #141413;
+      box-shadow: 0 3px 0 #141413;
+      margin-top: -9px;
+      transition: transform 0.15s ease;
+    }
+    input[type='range'].editorial-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.08);
+    }
+
+    /* Hide scrollbar for clean pill strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Crop corner handles */
+    .crop-handle {
+      width: 18px;
+      height: 18px;
+      background: #C8F902;
+      border: 2.5px solid #141413;
+      border-radius: 6px;
+      position: absolute;
+      z-index: 30;
+      box-shadow: 0 2px 0 #141413;
+    }
+
+    /* Smooth view transition */
+    @keyframes panelReveal {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .panel-enter {
+      animation: panelReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#C8F902] selection:text-[#141413]">
+  <!-- Hidden File Input for optional local video upload -->
+  <input type="file" id="localVideoInput" accept="video/*" class="hidden" />
+  <video id="uploadedVideoElement" class="hidden" loop muted playsinline crossorigin="anonymous"></video>
+
+  <!-- FLOATING TOP ROUTE NAVIGATION BAR -->
+  <header class="sticky top-3 z-40 px-3 sm:px-6 max-w-[1380px] w-full mx-auto">
+    <div class="bg-white/95 backdrop-blur-md border-2 border-[#141413] rounded-[28px] shadow-[0_6px_0_#141413] px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Brand Identity & Live URL Pill -->
+      <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2 bg-[#141413] text-[#FAF8F3] px-3.5 py-2 rounded-full">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#C8F902] animate-pulse"></span>
+          <span class="font-display font-extrabold text-xs sm:text-sm tracking-tight">SOLAR CUT</span>
+          <span class="font-mono text-[10px] bg-white/15 px-1.5 py-0.5 rounded-full text-[#C8F902]">2026</span>
+        </div>
+
+        <!-- Live Route URL Address Capsule -->
+        <div class="hidden xl:flex items-center gap-2 bg-[#FAF8F3] border-2 border-[#141413] rounded-full px-3.5 py-1.5">
+          <span class="w-2 h-2 rounded-full transition-colors duration-300" id="routeUrlDot" style="background:#C8F902"></span>
+          <span class="font-mono text-xs font-semibold text-neutral-500">solarcut.studio</span>
+          <span id="liveRoutePath" class="font-mono text-xs font-bold text-[#141413] bg-[#C8F902]/40 px-2 py-0.5 rounded-full">/videos/crop</span>
+        </div>
+      </div>
+
+      <!-- 6-Route Studio Switcher -->
+      <nav aria-label="Studio Modules" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full py-0.5">
+        <button data-route="/videos/crop" class="route-tab btn-tactile px-3.5 py-2 rounded-full font-display font-bold text-xs sm:text-[13px] flex items-center gap-1.5 whitespace-nowrap bg-[#C8F902] text-[#141413]">
+          <span>✂️</span>
+          <span>Crop</span>
+          <span class="hidden md:inline font-mono text-[10px] opacity-75">/crop</span>
+        </button>
+
+        <button data-route="/videos/trim" class="route-tab px-3.5 py-2 rounded-full font-display font-bold text-xs sm:text-[13px] flex items-center gap-1.5 whitespace-nowrap bg-[#FAF8F3] text-[#141413] border-2 border-transparent hover:border-[#141413] transition-all">
+          <span>🎞️</span>
+          <span>Trim</span>
+          <span class="hidden md:inline font-mono text-[10px] opacity-60">/trim</span>
+        </button>
+
+        <button data-route="/videos/merge" class="route-tab px-3.5 py-2 rounded-full font-display font-bold text-xs sm:text-[13px] flex items-center gap-1.5 whitespace-nowrap bg-[#FAF8F3] text-[#141413] border-2 border-transparent hover:border-[#141413] transition-all">
+          <span>🧩</span>
+          <span>Merge</span>
+          <span class="hidden md:inline font-mono text-[10px] opacity-60">/merge</span>
+        </button>
+
+        <button data-route="/videos/extract-audio" class="route-tab px-3.5 py-2 rounded-full font-display font-bold text-xs sm:text-[13px] flex items-center gap-1.5 whitespace-nowrap bg-[#FAF8F3] text-[#141413] border-2 border-transparent hover:border-[#141413] transition-all">
+          <span>🎵</span>
+          <span>Extract Audio</span>
+          <span class="hidden md:inline font-mono text-[10px] opacity-60">/audio</span>
+        </button>
+
+        <button data-route="/videos/resize" class="route-tab px-3.5 py-2 rounded-full font-display font-bold text-xs sm:text-[13px] flex items-center gap-1.5 whitespace-nowrap bg-[#FAF8F3] text-[#141413] border-2 border-transparent hover:border-[#141413] transition-all">
+          <span>📐</span>
+          <span>Resize</span>
+          <span class="hidden md:inline font-mono text-[10px] opacity-60">/resize</span>
+        </button>
+
+        <button data-route="/videos/convert" class="route-tab px-3.5 py-2 rounded-full font-display font-bold text-xs sm:text-[13px] flex items-center gap-1.5 whitespace-nowrap bg-[#FAF8F3] text-[#141413] border-2 border-transparent hover:border-[#141413] transition-all">
+          <span>⚡</span>
+          <span>Convert</span>
+          <span class="hidden md:inline font-mono text-[10px] opacity-60">/convert</span>
+        </button>
+      </nav>
+
+      <!-- Right Action Cluster: Upload Footage + Context-Aware Magnetic Export Pill -->
+      <div class="flex items-center gap-2 ml-auto sm:ml-0">
+        <button id="uploadMediaBtn" title="Tải video thực tế từ máy của bạn" class="btn-tactile bg-[#FAF8F3] hover:bg-white text-[#141413] px-3 py-2 rounded-full text-xs font-bold flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span class="hidden sm:inline" id="uploadBtnLabel">Import Clip</span>
+        </button>
+
+        <button id="magneticExportBtn" class="btn-tactile bg-[#C8F902] text-[#141413] px-4 sm:px-5 py-2 rounded-full font-display font-extrabold text-xs sm:text-sm flex items-center gap-2">
+          <span id="exportBtnText">Export Crop</span>
+          <span class="w-5 h-5 rounded-full bg-[#141413] text-white flex items-center justify-center text-[11px]">↗</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN EDITORIAL WORKSPACE STAGE -->
+  <main class="flex-1 max-w-[1380px] w-full mx-auto px-3 sm:px-6 pt-5 pb-12">
+    <!-- Mobile/Tablet Route URL Banner -->
+    <div class="xl:hidden mb-4 flex items-center justify-between bg-white border-2 border-[#141413] rounded-full px-4 py-1.5 shadow-tactileSm">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full" id="mobileRouteDot" style="background:#C8F902"></span>
+        <span class="font-mono text-xs font-bold" id="mobileRoutePath">/videos/crop</span>
+      </div>
+      <span class="text-[11px] font-semibold text-neutral-500">SOLAR ENGINE • 60FPS LIVE</span>
+    </div>
+
+    <!-- =========================================================
+         VIEW 1: /videos/crop (Signature Accent: Electric Lime #C8F902)
+    ========================================================== -->
+    <section id="view-crop" class="route-view panel-enter grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left Interactive Canvas Viewfinder (8 cols) -->
+      <div class="lg:col-span-8 card-editorial p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C8F902] border border-[#141413] text-[11px] font-mono font-bold uppercase tracking-wider mb-1">
+              <span>01 // SMART FRAMING</span>
+            </div>
+            <h1 class="font-display font-extrabold text-xl sm:text-2xl tracking-tight">Khung Cắt Đa Nền Tảng (Kinetic Crop)</h1>
+          </div>
+
+          <!-- TikTok / Reels Safe-Zone Overlay Toggle -->
+          <button id="toggleSafeZoneBtn" class="btn-tactile bg-[#FAF8F3] px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-2">
+            <span id="safeZoneIndicator" class="w-3 h-3 rounded-full border-2 border-[#141413] bg-white"></span>
+            <span>TikTok / Reels Safe-Zone</span>
+          </button>
+        </div>
+
+        <!-- Live Video Canvas Container with Draggable Crop Box -->
+        <div id="cropStageContainer" class="relative w-full aspect-[16/10] bg-[#141413] rounded-[22px] border-2 border-[#141413] overflow-hidden select-none touch-none">
+          <!-- 60fps Live Creative Marketing Canvas -->
+          <canvas id="cropCanvas" class="w-full h-full block"></canvas>
+
+          <!-- Darkened Outside Mask + Interactive Crop Viewfinder -->
+          <div id="cropBox" class="absolute border-[3px] border-[#C8F902] cursor-move shadow-[0_0_0_9999px_rgba(20,20,19,0.58)]" style="left: 28%; top: 8%; width: 44%; height: 84%;">
+            <!-- Rule of Thirds Grid -->
+            <div class="w-full h-full grid grid-cols-3 grid-rows-3 pointer-events-none">
+              <div class="border-r border-b border-white/30"></div>
+              <div class="border-r border-b border-white/30"></div>
+              <div class="border-b border-white/30"></div>
+              <div class="border-r border-b border-white/30"></div>
+              <div class="border-r border-b border-white/30"></div>
+              <div class="border-b border-white/30"></div>
+              <div class="border-r border-white/30"></div>
+              <div class="border-r border-white/30"></div>
+              <div></div>
+            </div>
+
+            <!-- Live Ratio Pill Badge inside Viewfinder -->
+            <div class="absolute top-2.5 left-2.5 bg-[#141413]/90 text-[#C8F902] font-mono text-[10px] font-bold px-2.5 py-1 rounded-full border border-[#C8F902]/50 pointer-events-none">
+              <span id="cropLiveDims">9:16 • 1080×1920</span>
+            </div>
+
+            <!-- TikTok / Reels Safe-Zone Overlay inside Crop Box -->
+            <div id="safeZoneOverlay" class="hidden absolute inset-0 pointer-events-none">
+              <!-- Top Notch Danger Zone -->
+              <div class="absolute top-0 inset-x-0 h-[11%] bg-[#FF5A36]/25 border-b border-dashed border-[#FF5A36] flex items-center justify-center">
+                <span class="text-[9px] font-mono font-bold text-white bg-[#FF5A36] px-1.5 py-0.5 rounded">TOP UI</span>
+              </div>
+              <!-- Right Side Engagement Icons (Like, Comment, Share) -->
+              <div class="absolute right-1.5 bottom-[20%] w-9 flex flex-col items-center gap-2.5 bg-[#FF5A36]/30 border border-dashed border-[#FF5A36] py-2 rounded-full">
+                <span class="w-5 h-5 rounded-full bg-white/90 text-[10px] flex items-center justify-center">♥</span>
+                <span class="w-5 h-5 rounded-full bg-white/90 text-[10px] flex items-center justify-center">💬</span>
+                <span class="w-5 h-5 rounded-full bg-white/90 text-[10px] flex items-center justify-center">↗</span>
+              </div>
+              <!-- Bottom Caption & Audio Ticker Danger Zone -->
+              <div class="absolute bottom-0 inset-x-0 h-[22%] bg-[#FF5A36]/30 border-t border-dashed border-[#FF5A36] p-2 flex flex-col justify-end">
+                <div class="w-2/3 h-2 bg-white/70 rounded mb-1"></div>
+                <div class="w-1/2 h-2 bg-white/50 rounded"></div>
+                <span class="mt-1 inline-block w-fit text-[9px] font-mono font-bold text-white bg-[#FF5A36] px-1.5 py-0.5 rounded">CAPTION SAFE-ZONE</span>
+              </div>
+            </div>
+
+            <!-- 4 Draggable Corner Handles -->
+            <div data-handle="nw" class="crop-handle -top-2.5 -left-2.5 cursor-nwse-resize"></div>
+            <div data-handle="ne" class="crop-handle -top-2.5 -right-2.5 cursor-nesw-resize"></div>
+            <div data-handle="sw" class="crop-handle -bottom-2.5 -left-2.5 cursor-nesw-resize"></div>
+            <div data-handle="se" class="crop-handle -bottom-2.5 -right-2.5 cursor-nwse-resize"></div>
+          </div>
+        </div>
+
+        <!-- Bottom Stage Helper Bar -->
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-neutral-600">
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-[#C8F902] border border-[#141413]"></span>
+            <span>Kéo khung viền <strong>Electric Lime</strong> trực tiếp trên video để căn bố cục nhân vật chính.</span>
+          </div>
+          <button id="centerCropBtn" class="font-mono font-bold underline hover:text-[#141413]">Căn giữa khung (Center)</button>
+        </div>
+      </div>
+
+      <!-- Right Editorial Controls (4 cols) -->
+      <div class="lg:col-span-4 flex flex-col gap-5">
+        <div class="card-editorial p-5">
+          <h2 class="font-display font-extrabold text-base mb-1">Social Ratio Pills</h2>
+          <p class="text-xs text-neutral-500 mb-4">Chọn nhanh tỷ lệ chuẩn chiến dịch quảng cáo 2026</p>
+
+          <div class="grid grid-cols-1 gap-2.5" id="cropRatioList">
+            <button data-ratio="9:16" class="crop-ratio-btn btn-tactile bg-[#C8F902] p-3.5 rounded-[20px] flex items-center justify-between text-left">
+              <div>
+                <div class="font-display font-extrabold text-sm">9:16 TikTok / Reels</div>
+                <div class="text-[11px] opacity-75">Vertical Fullscreen • Viral Hook</div>
+              </div>
+              <span class="font-mono text-xs font-bold bg-[#141413] text-[#C8F902] px-2.5 py-1 rounded-full">1080×1920</span>
+            </button>
+
+            <button data-ratio="4:5" class="crop-ratio-btn btn-tactile bg-[#FAF8F3] hover:bg-white p-3.5 rounded-[20px] flex items-center justify-between text-left">
+              <div>
+                <div class="font-display font-extrabold text-sm">4:5 IG Portrait</div>
+                <div class="text-[11px] text-neutral-500">Max Feed Real-Estate • Meta Ads</div>
+              </div>
+              <span class="font-mono text-xs font-bold bg-white border border-[#141413] px-2.5 py-1 rounded-full">1080×1350</span>
+            </button>
+
+            <button data-ratio="1:1" class="crop-ratio-btn btn-tactile bg-[#FAF8F3] hover:bg-white p-3.5 rounded-[20px] flex items-center justify-between text-left">
+              <div>
+                <div class="font-display font-extrabold text-sm">1:1 Square</div>
+                <div class="text-[11px] text-neutral-500">Carousel & Feed Universal</div>
+              </div>
+              <span class="font-mono text-xs font-bold bg-white border border-[#141413] px-2.5 py-1 rounded-full">1080×1080</span>
+            </button>
+
+            <button data-ratio="16:9" class="crop-ratio-btn btn-tactile bg-[#FAF8F3] hover:bg-white p-3.5 rounded-[20px] flex items-center justify-between text-left">
+              <div>
+                <div class="font-display font-extrabold text-sm">16:9 Cinema</div>
+                <div class="text-[11px] text-neutral-500">YouTube Masthead & TVC</div>
+              </div>
+              <span class="font-mono text-xs font-bold bg-white border border-[#141413] px-2.5 py-1 rounded-full">1920×1080</span>
+            </button>
+
+            <button data-ratio="free" class="crop-ratio-btn btn-tactile bg-[#FAF8F3] hover:bg-white p-3.5 rounded-[20px] flex items-center justify-between text-left">
+              <div>
+                <div class="font-display font-extrabold text-sm">Freeform Custom</div>
+                <div class="text-[11px] text-neutral-500">Kéo tự do 4 góc theo ý đồ nghệ thuật</div>
+              </div>
+              <span class="font-mono text-xs font-bold bg-white border border-[#141413] px-2.5 py-1 rounded-full">FREE</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Telemetry Card -->
+        <div class="card-editorial p-5 bg-[#FAF8F3]">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-[11px] font-bold uppercase text-neutral-500">Viewfinder Telemetry</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#C8F902] border border-[#141413] font-mono text-[10px] font-bold">AUTO-CENTER</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-white border-2 border-[#141413] rounded-2xl p-2.5">
+              <div class="text-[10px] text-neutral-500 font-semibold">X / Y</div>
+              <div id="cropPosTelemetry" class="font-mono font-bold text-xs tabular-nums mt-0.5">28%, 8%</div>
+            </div>
+            <div class="bg-white border-2 border-[#141413] rounded-2xl p-2.5">
+              <div class="text-[10px] text-neutral-500 font-semibold">SCALE</div>
+              <div id="cropScaleTelemetry" class="font-mono font-bold text-xs tabular-nums mt-0.5">44% × 84%</div>
+            </div>
+            <div class="bg-white border-2 border-[#141413] rounded-2xl p-2.5">
+              <div class="text-[10px] text-neutral-500 font-semibold">SAFE UI</div>
+              <div id="cropSafeTelemetry" class="font-mono font-bold text-xs mt-0.5">OFF</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: /videos/trim (Signature Accent: Tangerine Coral #FF5A36)
+    ========================================================== -->
+    <section id="view-trim" class="route-view hidden panel-enter flex flex-col gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Video Preview Stage (7 cols) -->
+        <div class="lg:col-span-7 card-editorial p-4 sm:p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF5A36] text-white border border-[#141413] text-[11px] font-mono font-bold uppercase">
+              <span>02 // AD HOOK PRECISION</span>
+            </div>
+            <span class="font-mono text-xs font-bold bg-[#FAF8F3] border border-[#141413] px-3 py-1 rounded-full">30.00s MASTER</span>
+          </div>
+
+          <div class="relative w-full aspect-video bg-[#141413] rounded-[22px] border-2 border-[#141413] overflow-hidden">
+            <canvas id="trimCanvas" class="w-full h-full block"></canvas>
+            <!-- Play/Pause Floating Pill -->
+            <button id="trimPlayBtn" class="btn-tactile absolute bottom-3 left-3 bg-[#FF5A36] text-white px-4 py-2 rounded-full font-display font-bold text-xs flex items-center gap-1.5">
+              <span id="trimPlayIcon">⏸</span>
+              <span id="trimPlayLabel">Playing Loop</span>
+            </button>
+            <div class="absolute top-3 right-3 bg-[#141413]/85 text-white font-mono text-xs px-3 py-1 rounded-full border border-white/20 tabular-nums">
+              PLAYHEAD: <span id="trimPlayheadBadge" class="text-[#FF5A36] font-bold">00:01.40</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabular Timecode & Ad Hook Quick-Snap Panel (5 cols) -->
+        <div class="lg:col-span-5 card-editorial p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <h1 class="font-display font-extrabold text-xl sm:text-2xl tracking-tight mb-1">Cắt Nhịp Quảng Cáo (Hook Trim)</h1>
+            <p class="text-xs text-neutral-500 mb-5">Bắt trọn 3 giây vàng giữ chân người xem trên TikTok & Shorts.</p>
+
+            <!-- Large Tabular Timecode Readout -->
+            <div class="bg-[#FAF8F3] border-2 border-[#141413] rounded-[24px] p-4 mb-5">
+              <div class="flex items-center justify-between text-[11px] font-mono font-bold text-neutral-500 mb-1">
+                <span>SELECTED DURATION</span>
+                <span class="text-[#FF5A36]">FRAME-ACCURATE</span>
+              </div>
+              <div id="trimDurationBig" class="font-mono font-bold text-3xl sm:text-4xl tracking-tight tabular-nums text-[#141413]">
+                00:06.00<span class="text-base text-neutral-400 ml-1">sec</span>
+              </div>
+              <div class="mt-3 pt-3 border-t border-neutral-300 grid grid-cols-2 gap-3 font-mono text-xs tabular-nums">
+                <div>
+                  <span class="text-[10px] text-neutral-500 block">IN POINT (START)</span>
+                  <strong id="trimStartReadout" class="text-sm">00:01.00</strong>
+                </div>
+                <div>
+                  <span class="text-[10px] text-neutral-500 block">OUT POINT (END)</span>
+                  <strong id="trimEndReadout" class="text-sm">00:07.00</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ad Hook Quick-Snap Buttons -->
+            <div>
+              <div class="text-xs font-display font-extrabold uppercase tracking-wider mb-2.5 flex items-center justify-between">
+                <span>⚡ Ad Hook Quick-Snap</span>
+                <span class="font-mono text-[10px] text-neutral-500">1-CLICK PRESETS</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5">
+                <button data-snap="3" class="trim-snap-btn btn-tactile bg-[#FAF8F3] hover:bg-[#FF5A36] hover:text-white py-3 px-2 rounded-2xl text-center transition-colors">
+                  <div class="font-display font-extrabold text-sm">3s Hook</div>
+                  <div class="font-mono text-[10px] opacity-75">TikTok Stop</div>
+                </button>
+                <button data-snap="6" class="trim-snap-btn btn-tactile bg-[#FF5A36] text-white py-3 px-2 rounded-2xl text-center transition-colors">
+                  <div class="font-display font-extrabold text-sm">6s Bumper</div>
+                  <div class="font-mono text-[10px] opacity-90">YT Non-Skip</div>
+                </button>
+                <button data-snap="15" class="trim-snap-btn btn-tactile bg-[#FAF8F3] hover:bg-[#FF5A36] hover:text-white py-3 px-2 rounded-2xl text-center transition-colors">
+                  <div class="font-display font-extrabold text-sm">15s Story</div>
+                  <div class="font-mono text-[10px] opacity-75">IG / Reels</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-neutral-200 flex items-center justify-between text-xs">
+            <span class="text-neutral-500">Chế độ phát: <strong>Loop trong vùng chọn</strong></span>
+            <button id="resetTrimBtn" class="font-mono font-bold text-[#FF5A36] underline">Reset 0-30s</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Tactile Filmstrip Capsule -->
+      <div class="card-editorial p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-3">
+          <span class="font-display font-extrabold text-sm">Tactile Filmstrip Capsule — Kéo 2 đầu mút Coral hoặc chạm thanh Playhead</span>
+          <span class="font-mono text-xs text-neutral-500">00:00 — 00:30</span>
+        </div>
+
+        <div id="filmstripTrack" class="relative h-24 sm:h-28 bg-[#FAF8F3] rounded-[22px] border-2 border-[#141413] overflow-hidden select-none touch-none cursor-pointer">
+          <!-- Colorful Storyboard Thumbnail Frames inside Filmstrip -->
+          <div id="filmstripFrames" class="absolute inset-0 grid grid-cols-10 gap-1 p-1.5 pointer-events-none"></div>
+
+          <!-- Dimmed Left Outside Area -->
+          <div id="trimDimLeft" class="absolute top-0 bottom-0 left-0 bg-[#141413]/55 pointer-events-none" style="width: 3.33%;"></div>
+
+          <!-- Dimmed Right Outside Area -->
+          <div id="trimDimRight" class="absolute top-0 bottom-0 right-0 bg-[#141413]/55 pointer-events-none" style="width: 76.67%;"></div>
+
+          <!-- Selected Active Trim Window -->
+          <div id="trimSelectionBox" class="absolute top-0 bottom-0 border-y-[4px] border-[#FF5A36] pointer-events-none" style="left: 3.33%; width: 20%;"></div>
+
+          <!-- Draggable Start Handle -->
+          <div id="trimHandleStart" class="absolute top-0 bottom-0 w-6 -ml-3 bg-[#FF5A36] border-2 border-[#141413] rounded-xl cursor-ew-resize z-20 flex items-center justify-center shadow-tactileSm" style="left: 3.33%;">
+            <div class="w-1 h-8 bg-white rounded-full"></div>
+          </div>
+
+          <!-- Draggable End Handle -->
+          <div id="trimHandleEnd" class="absolute top-0 bottom-0 w-6 -ml-3 bg-[#FF5A36] border-2 border-[#141413] rounded-xl cursor-ew-resize z-20 flex items-center justify-center shadow-tactileSm" style="left: 23.33%;">
+            <div class="w-1 h-8 bg-white rounded-full"></div>
+          </div>
+
+          <!-- Live Scrubbing Playhead Needle -->
+          <div id="trimPlayheadNeedle" class="absolute top-0 bottom-0 w-1 bg-[#141413] z-30 pointer-events-none" style="left: 5%;">
+            <div class="w-3.5 h-3.5 -ml-[5px] -mt-0.5 rounded-full bg-[#C8F902] border-2 border-[#141413]"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3: /videos/merge (Signature Accent: Cobalt Sky #2B6BFF)
+    ========================================================== -->
+    <section id="view-merge" class="route-view hidden panel-enter flex flex-col gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Sequential Live Preview Stage (7 cols) -->
+        <div class="lg:col-span-7 card-editorial p-4 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2B6BFF] text-white border border-[#141413] text-[11px] font-mono font-bold uppercase">
+              <span>03 // SEQUENTIAL STORYBOARD</span>
+            </div>
+            <div id="mergeActiveSceneBadge" class="font-mono text-xs font-bold bg-[#FAF8F3] border border-[#141413] px-3 py-1 rounded-full">
+              SCENE 01: HOOK INTRO
+            </div>
+          </div>
+
+          <div class="relative w-full aspect-video bg-[#141413] rounded-[22px] border-2 border-[#141413] overflow-hidden">
+            <canvas id="mergeCanvas" class="w-full h-full block"></canvas>
+            <!-- Sequential Progress Pill Bar -->
+            <div class="absolute bottom-3 inset-x-3 bg-white/95 backdrop-blur border-2 border-[#141413] rounded-full px-3 py-2 flex items-center gap-3">
+              <button id="mergePlayToggle" class="w-7 h-7 rounded-full bg-[#2B6BFF] text-white font-bold text-xs flex items-center justify-center border border-[#141413]">
+                ⏸
+              </button>
+              <div id="mergeProgressSegments" class="flex-1 flex items-center gap-1.5 h-2.5"></div>
+              <span id="mergeTotalTimeBadge" class="font-mono text-xs font-bold tabular-nums">12.0s</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Campaign Storyboard Summary & Add Clip Card (5 cols) -->
+        <div class="lg:col-span-5 card-editorial p-5 sm:p-6">
+          <h1 class="font-display font-extrabold text-xl sm:text-2xl tracking-tight mb-1">Ghép Storyboard Chiến Dịch</h1>
+          <p class="text-xs text-neutral-500 mb-5">Sắp xếp thứ tự các phân cảnh và chọn hiệu ứng chuyển cảnh (Transition Pill) giữa từng thẻ.</p>
+
+          <div class="bg-[#FAF8F3] border-2 border-[#141413] rounded-[22px] p-4 mb-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-neutral-500">TỔNG THỜI LƯỢNG SEQUENCE</span>
+              <span id="mergeClipCountBadge" class="font-mono text-xs font-bold bg-[#2B6BFF] text-white px-2.5 py-0.5 rounded-full">3 CLIPS</span>
+            </div>
+            <div id="mergeSummaryDuration" class="font-mono font-extrabold text-3xl tabular-nums">00:12.0s</div>
+            <p class="text-[11px] text-neutral-500 mt-1">Tự động đồng bộ màu sắc & âm lượng giữa các cảnh.</p>
+          </div>
+
+          <button id="addCampaignClipBtn" class="btn-tactile w-full bg-[#2B6BFF] text-white py-3.5 px-4 rounded-[20px] font-display font-extrabold text-sm flex items-center justify-center gap-2">
+            <span>+ Thêm Cảnh Quay (Add Campaign Clip)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tactile Storyboard Card Deck with Clickable Transition Pills Between Cards -->
+      <div class="card-editorial p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-display font-extrabold text-base">Storyboard Card Deck & Transition Pills</h2>
+          <span class="text-xs text-neutral-500">Nhấn vào viên thuốc chuyển cảnh giữa 2 thẻ để đổi hiệu ứng</span>
+        </div>
+
+        <div id="storyboardDeck" class="flex flex-col lg:flex-row items-stretch lg:items-center gap-3 overflow-x-auto pb-2">
+          <!-- Dynamically rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 4: /videos/extract-audio (Signature Accent: Acid Lavender #8B5CF6)
+    ========================================================== -->
+    <section id="view-extract-audio" class="route-view hidden panel-enter flex flex-col gap-6">
+      <!-- Top Compact Frosted Glass Video Source Card -->
+      <div class="card-editorial p-4 sm:p-5 bg-white/85 backdrop-blur-md flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4 w-full sm:w-auto">
+          <div class="relative w-28 h-16 sm:w-36 sm:h-20 rounded-2xl border-2 border-[#141413] overflow-hidden shrink-0 bg-[#141413]">
+            <canvas id="audioMiniCanvas" class="w-full h-full block"></canvas>
+            <span class="absolute bottom-1 right-1 bg-[#141413]/85 text-white font-mono text-[9px] px-1.5 py-0.5 rounded">SOURCE</span>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#8B5CF6] text-white border border-[#141413] text-[10px] font-mono font-bold uppercase mb-1">
+              <span>04 // SONIC EXTRACTION</span>
+            </div>
+            <h1 class="font-display font-extrabold text-lg sm:text-xl leading-tight">Tách Nhạc & Giọng Đọc (Acoustic Deck)</h1>
+            <p class="text-xs text-neutral-500 font-mono">Summer_Drop_Campaign_Master.mp4 • 48kHz Stereo</p>
+          </div>
+        </div>
+
+        <!-- Format Chips -->
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end" id="audioFormatChips">
+          <button data-format="MP3 320kbps" class="audio-fmt-btn btn-tactile bg-[#8B5CF6] text-white px-3.5 py-2 rounded-full font-mono text-xs font-bold">
+            MP3 320kbps
+          </button>
+          <button data-format="WAV Lossless" class="audio-fmt-btn btn-tactile bg-[#FAF8F3] text-[#141413] px-3.5 py-2 rounded-full font-mono text-xs font-bold">
+            WAV Lossless
+          </button>
+          <button data-format="AAC Web" class="audio-fmt-btn btn-tactile bg-[#FAF8F3] text-[#141413] px-3.5 py-2 rounded-full font-mono text-xs font-bold">
+            AAC Web
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Acoustic Deck: Spinning Vinyl Disc + Interactive Waveform & Live Frequency Bars -->
+      <div class="card-editorial p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <!-- Spinning Vinyl Disc Turntable (4 cols) -->
+        <div class="lg:col-span-4 flex flex-col items-center justify-center bg-[#FAF8F3] border-2 border-[#141413] rounded-[26px] p-6">
+          <div class="relative w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center">
+            <!-- Vinyl Record -->
+            <div id="vinylDisc" class="w-full h-full rounded-full bg-[#141413] border-4 border-[#141413] shadow-lg flex items-center justify-center animate-vinyl-paused relative overflow-hidden">
+              <!-- Vinyl Grooves -->
+              <div class="absolute inset-3 rounded-full border border-white/15"></div>
+              <div class="absolute inset-6 rounded-full border border-white/15"></div>
+              <div class="absolute inset-9 rounded-full border border-white/15"></div>
+              <div class="absolute inset-12 rounded-full border border-white/15"></div>
+              <!-- Center Acid Lavender Label -->
+              <div class="w-20 h-20 rounded-full bg-[#8B5CF6] border-2 border-[#141413] flex flex-col items-center justify-center text-white text-center p-1">
+                <span class="font-mono text-[8px] font-bold tracking-widest">SOLAR</span>
+                <span class="font-display font-extrabold text-[10px]">AUDIO</span>
+                <div class="w-3 h-3 rounded-full bg-[#FAF8F3] border-2 border-[#141413] mt-1"></div>
+              </div>
+            </div>
+          </div>
+
+          <button id="audioPlaySynthBtn" class="btn-tactile mt-5 bg-[#8B5CF6] text-white px-6 py-3 rounded-full font-display font-extrabold text-sm flex items-center gap-2">
+            <span id="audioPlayIcon">▶</span>
+            <span id="audioPlayText">Nghe Thử Beat Tách (Web Audio)</span>
+          </button>
+        </div>
+
+        <!-- Acoustic Waveform & Live Spectrum Bars (8 cols) -->
+        <div class="lg:col-span-8 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display font-extrabold text-lg">Acoustic Waveform & Live Frequency Spectrum</h2>
+              <p class="text-xs text-neutral-500">Nhấn vào bất kỳ vị trí nào trên sóng âm để tua nhanh đoạn âm thanh</p>
+            </div>
+            <span id="audioActiveFmtBadge" class="font-mono text-xs font-bold bg-[#8B5CF6]/15 text-[#8B5CF6] border border-[#8B5CF6] px-3 py-1 rounded-full">
+              OUTPUT: MP3 320kbps • 4.2 MB
+            </span>
+          </div>
+
+          <!-- Interactive Waveform Canvas -->
+          <div class="bg-[#FAF8F3] border-2 border-[#141413] rounded-[22px] p-4">
+            <canvas id="waveformCanvas" class="w-full h-36 sm:h-44 block cursor-pointer"></canvas>
+          </div>
+
+          <!-- Live Frequency Equalizer Bars + Vocal Boost Toggle -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-[#FAF8F3] border-2 border-[#141413] rounded-2xl p-3.5 flex items-center justify-between">
+              <div>
+                <div class="font-display font-bold text-xs">AI Vocal Isolation</div>
+                <div class="text-[11px] text-neutral-500">Tách riêng giọng nói & nhạc nền</div>
+              </div>
+              <button id="vocalBoostToggle" class="btn-tactile bg-white px-3 py-1.5 rounded-full font-mono text-xs font-bold">
+                OFF
+              </button>
+            </div>
+
+            <div class="bg-[#FAF8F3] border-2 border-[#141413] rounded-2xl p-3.5 flex items-center justify-between">
+              <div>
+                <div class="font-display font-bold text-xs">Loudness Normalization</div>
+                <div class="text-[11px] text-neutral-500">Chuẩn -14 LUFS cho TikTok / Reels</div>
+              </div>
+              <span class="bg-[#8B5CF6] text-white border border-[#141413] px-2.5 py-1 rounded-full font-mono text-[10px] font-bold">
+                -14 LUFS ON
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 5: /videos/resize (Signature Accent: Sunny Marigold #FFB800)
+    ========================================================== -->
+    <section id="view-resize" class="route-view hidden panel-enter grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Multi-Platform Live Stage (7 cols) -->
+      <div class="lg:col-span-7 card-editorial p-4 sm:p-6 flex flex-col items-center">
+        <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFB800] text-[#141413] border border-[#141413] text-[11px] font-mono font-bold uppercase">
+            <span>05 // MULTI-PLATFORM STAGE</span>
+          </div>
+
+          <!-- Live Mobile Social Mockup Preview Toggle -->
+          <button id="toggleSocialMockupBtn" class="btn-tactile bg-[#FAF8F3] px-3.5 py-1.5 rounded-full text-xs font-bold flex items-center gap-2">
+            <span id="socialMockupDot" class="w-2.5 h-2.5 rounded-full bg-neutral-400 border border-[#141413]"></span>
+            <span>Mobile Social Mockup</span>
+          </button>
+        </div>
+
+        <!-- Stage Background -->
+        <div class="w-full min-h-[400px] sm:min-h-[450px] bg-[#FAF8F3] border-2 border-[#141413] rounded-[24px] p-6 flex items-center justify-center relative overflow-hidden">
+          <!-- Resizable Output Frame Container -->
+          <div id="resizeStageFrame" class="relative bg-[#141413] border-[3px] border-[#141413] rounded-[22px] shadow-tactile overflow-hidden transition-all duration-300" style="width: 235px; height: 418px;">
+            <canvas id="resizeCanvas" class="w-full h-full block"></canvas>
+
+            <!-- Optional Mobile Social Mockup Chrome Overlay -->
+            <div id="socialMockupOverlay" class="hidden absolute inset-0 pointer-events-none flex flex-col justify-between p-3">
+              <div class="flex items-center justify-between text-white text-[10px] font-bold">
+                <span class="bg-black/40 backdrop-blur px-2 py-0.5 rounded-full">Following • For You</span>
+                <span class="bg-[#FFB800] text-[#141413] px-2 py-0.5 rounded-full font-mono">AD</span>
+              </div>
+              <div class="flex items-end justify-between text-white">
+                <div class="max-w-[75%]">
+                  <div class="font-display font-bold text-xs">@solarcut.studio</div>
+                  <div class="text-[10px] opacity-90 leading-tight mt-0.5">Summer Drop 2026 — Thiết kế sáng tạo bứt phá ✨</div>
+                  <div class="mt-2 bg-[#FFB800] text-[#141413] font-display font-extrabold text-[10px] px-2.5 py-1 rounded-full inline-block">
+                    Shop Now ↗
+                  </div>
+                </div>
+                <div class="flex flex-col items-center gap-2 text-xs">
+                  <span class="w-7 h-7 rounded-full bg-black/45 flex items-center justify-center">♥</span>
+                  <span class="w-7 h-7 rounded-full bg-black/45 flex items-center justify-center">💬</span>
+                  <span class="w-7 h-7 rounded-full bg-black/45 flex items-center justify-center">↗</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dimension Corner Tag -->
+          <div id="resizeStageTag" class="absolute bottom-3 right-3 bg-white border-2 border-[#141413] px-3 py-1 rounded-full font-mono text-xs font-bold shadow-tactileSm">
+            1080 × 1920 px
+          </div>
+        </div>
+      </div>
+
+      <!-- Resize Controls (5 cols) -->
+      <div class="lg:col-span-5 flex flex-col gap-5">
+        <div class="card-editorial p-5">
+          <h1 class="font-display font-extrabold text-xl mb-1">Đổi Kích Thước & Fit Mode</h1>
+          <p class="text-xs text-neutral-500 mb-4">Tự động chuyển đổi khung hình ngang sang dọc mà không bị viền đen nhàm chán.</p>
+
+          <!-- Target Canvas Dimensions -->
+          <div class="text-xs font-display font-extrabold uppercase tracking-wider mb-2">1. Target Resolution</div>
+          <div class="grid grid-cols-2 gap-2.5 mb-5" id="resizeDimGrid">
+            <button data-dim="1080x1920" class="resize-dim-btn btn-tactile bg-[#FFB800] p-3 rounded-2xl text-left">
+              <div class="font-display font-extrabold text-xs">1080×1920</div>
+              <div class="text-[10px] opacity-80">Vertical Story/Reels</div>
+            </button>
+            <button data-dim="1080x1080" class="resize-dim-btn btn-tactile bg-[#FAF8F3] p-3 rounded-2xl text-left">
+              <div class="font-display font-extrabold text-xs">1080×1080</div>
+              <div class="text-[10px] text-neutral-500">Square Post</div>
+            </button>
+            <button data-dim="1920x1080" class="resize-dim-btn btn-tactile bg-[#FAF8F3] p-3 rounded-2xl text-left">
+              <div class="font-display font-extrabold text-xs">1920×1080</div>
+              <div class="text-[10px] text-neutral-500">Widescreen 16:9</div>
+            </button>
+            <button data-dim="1200x1500" class="resize-dim-btn btn-tactile bg-[#FAF8F3] p-3 rounded-2xl text-left">
+              <div class="font-display font-extrabold text-xs">1200×1500</div>
+              <div class="text-[10px] text-neutral-500">Portrait Feed 4:5</div>
+            </button>
+          </div>
+
+          <!-- Fit Modes -->
+          <div class="text-xs font-display font-extrabold uppercase tracking-wider mb-2">2. Creative Fit Mode</div>
+          <div class="flex flex-col gap-2.5" id="resizeFitList">
+            <button data-fit="blur" class="resize-fit-btn btn-tactile bg-[#FFB800] p-3.5 rounded-[20px] text-left flex items-center justify-between">
+              <div>
+                <div class="font-display font-extrabold text-sm">Ambient Color-Blur Backdrop</div>
+                <div class="text-[11px] opacity-80">Tự động tạo nền mờ đa sắc phát sáng phía sau video</div>
+              </div>
+              <span class="text-base">✨</span>
+            </button>
+
+            <button data-fit="crop" class="resize-fit-btn btn-tactile bg-[#FAF8F3] p-3.5 rounded-[20px] text-left flex items-center justify-between">
+              <div>
+                <div class="font-display font-extrabold text-sm">Smart Crop Fill</div>
+                <div class="text-[11px] text-neutral-500">Phóng to tràn viền giữ trọng tâm chủ thể</div>
+              </div>
+              <span class="text-base">⛶</span>
+            </button>
+
+            <button data-fit="poster" class="resize-fit-btn btn-tactile bg-[#FAF8F3] p-3.5 rounded-[20px] text-left flex items-center justify-between">
+              <div>
+                <div class="font-display font-extrabold text-sm">Editorial Poster Frame</div>
+                <div class="text-[11px] text-neutral-500">Khung tạp chí kem ấm kèm tiêu đề chiến dịch</div>
+              </div>
+              <span class="text-base">📰</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 6: /videos/convert (Signature Accent: Mint Teal #00D285)
+    ========================================================== -->
+    <section id="view-convert" class="route-view hidden panel-enter flex flex-col gap-6">
+      <div class="card-editorial p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00D285] text-[#141413] border border-[#141413] text-[11px] font-mono font-bold uppercase mb-1">
+              <span>06 // FORMAT ALCHEMY</span>
+            </div>
+            <h1 class="font-display font-extrabold text-xl sm:text-2xl tracking-tight">Chuyển Đổi Định Dạng & Tối Ưu Dung Lượng</h1>
+          </div>
+          <div class="font-mono text-xs bg-[#FAF8F3] border-2 border-[#141413] px-3.5 py-2 rounded-full">
+            SOURCE: <strong>28.4 MB</strong> (RAW MOV)
+          </div>
+        </div>
+
+        <!-- 4 Interactive Format Alchemy Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-7" id="convertCardsGrid">
+          <button data-codec="mp4" class="convert-card btn-tactile bg-[#00D285] p-5 rounded-[24px] text-left flex flex-col justify-between min-h-[168px]">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-extrabold bg-[#141413] text-[#00D285] px-2.5 py-1 rounded-full">.MP4</span>
+              <span class="text-lg">🚀</span>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-base mt-3">MP4 Social Ready</div>
+              <div class="text-xs opacity-80 mt-1">H.264 • Chuẩn tương thích 100% TikTok, Meta, YouTube</div>
+            </div>
+          </button>
+
+          <button data-codec="webm" class="convert-card btn-tactile bg-[#FAF8F3] hover:bg-white p-5 rounded-[24px] text-left flex flex-col justify-between min-h-[168px]">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-extrabold bg-white border border-[#141413] px-2.5 py-1 rounded-full">.WEBM</span>
+              <span class="text-lg">🪶</span>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-base mt-3">WebM Ultra-Light</div>
+              <div class="text-xs text-neutral-500 mt-1">VP9 • Siêu nhẹ cho Landing Page & Banner Web 2026</div>
+            </div>
+          </button>
+
+          <button data-codec="mov" class="convert-card btn-tactile bg-[#FAF8F3] hover:bg-white p-5 rounded-[24px] text-left flex flex-col justify-between min-h-[168px]">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-extrabold bg-white border border-[#141413] px-2.5 py-1 rounded-full">.MOV</span>
+              <span class="text-lg">🎬</span>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-base mt-3">MOV Studio Master</div>
+              <div class="text-xs text-neutral-500 mt-1">ProRes 422 • Giữ trọn dải màu gốc cho hậu kỳ</div>
+            </div>
+          </button>
+
+          <button data-codec="gif" class="convert-card btn-tactile bg-[#FAF8F3] hover:bg-white p-5 rounded-[24px] text-left flex flex-col justify-between min-h-[168px]">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-extrabold bg-white border border-[#141413] px-2.5 py-1 rounded-full">.GIF</span>
+              <span class="text-lg">🔁</span>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-base mt-3">GIF Viral Loop</div>
+              <div class="text-xs text-neutral-500 mt-1">60fps Dither • Nhúng trực tiếp Email Marketing & Meme</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Interactive Quality vs. File Size Calculator Bar -->
+        <div class="bg-[#FAF8F3] border-2 border-[#141413] rounded-[26px] p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-6">
+            <div class="flex items-center justify-between mb-2">
+              <label for="qualitySlider" class="font-display font-extrabold text-sm">Quality vs. File Size Balance</label>
+              <span id="qualityPercentBadge" class="font-mono font-bold text-xs bg-[#00D285] border border-[#141413] px-2.5 py-0.5 rounded-full">
+                75% BALANCED
+              </span>
+            </div>
+            <input id="qualitySlider" type="range" min="25" max="100" value="75" class="editorial-slider w-full my-2" style="--accent: #00D285;" />
+            <div class="flex justify-between font-mono text-[10px] text-neutral-500 mt-1">
+              <span>ULTRA COMPACT (25%)</span>
+              <span>SOCIAL SWEET-SPOT (75%)</span>
+              <span>LOSSLESS (100%)</span>
+            </div>
+          </div>
+
+          <!-- Live Calculated Telemetry Pills -->
+          <div class="lg:col-span-6 grid grid-cols-3 gap-3">
+            <div class="bg-white border-2 border-[#141413] rounded-2xl p-3.5">
+              <div class="text-[10px] font-mono text-neutral-500">ESTIMATED SIZE</div>
+              <div id="convertSizeCalc" class="font-mono font-extrabold text-base sm:text-lg tabular-nums mt-1">7.1 MB</div>
+              <div id="convertSavingsBadge" class="inline-block mt-1 bg-[#00D285]/25 text-[#141413] font-mono text-[10px] font-bold px-2 py-0.5 rounded-full">
+                -75% SAVED
+              </div>
+            </div>
+
+            <div class="bg-white border-2 border-[#141413] rounded-2xl p-3.5">
+              <div class="text-[10px] font-mono text-neutral-500">TARGET BITRATE</div>
+              <div id="convertBitrateCalc" class="font-mono font-extrabold text-base sm:text-lg tabular-nums mt-1">4.8 Mbps</div>
+              <div class="text-[10px] text-neutral-500 mt-1">VBR 2-Pass</div>
+            </div>
+
+            <div class="bg-white border-2 border-[#141413] rounded-2xl p-3.5">
+              <div class="text-[10px] font-mono text-neutral-500">COMPATIBILITY</div>
+              <div id="convertCompatCalc" class="font-mono font-extrabold text-base sm:text-lg tabular-nums mt-1">99.8%</div>
+              <div class="text-[10px] text-neutral-500 mt-1">All Devices</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CELEBRATORY EXPORT PROGRESS & COMPLETION MODAL -->
+  <div id="exportModal" class="hidden fixed inset-0 z-50 bg-[#141413]/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border-[3px] border-[#141413] rounded-[32px] shadow-[0_12px_0_#141413] max-w-md w-full p-6 sm:p-7 text-center relative">
+      <button id="closeExportModalBtn" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#FAF8F3] border-2 border-[#141413] font-bold text-sm hover:bg-[#141413] hover:text-white transition-colors">
+        ✕
+      </button>
+
+      <!-- Rendering State -->
+      <div id="exportProgressState">
+        <div id="exportSpinnerBadge" class="w-16 h-16 mx-auto rounded-2xl bg-[#C8F902] border-2 border-[#141413] flex items-center justify-center text-2xl mb-4 animate-bounce">
+          ⚡
+        </div>
+        <h3 class="font-display font-extrabold text-xl mb-1" id="exportModalTitle">Đang Render Video...</h3>
+        <p class="text-xs text-neutral-500 mb-5" id="exportModalSubtitle">SOLAR ENGINE 2026 đang đóng gói khung hình 60fps</p>
+
+        <div class="w-full h-5 bg-[#FAF8F3] border-2 border-[#141413] rounded-full overflow-hidden p-0.5 mb-2">
+          <div id="exportProgressBar" class="h-full rounded-full transition-all duration-150" style="width: 0%; background: #C8F902;"></div>
+        </div>
+        <div class="flex justify-between font-mono text-xs font-bold tabular-nums">
+          <span id="exportStepLabel">Encoding frames...</span>
+          <span id="exportPercentText">0%</span>
+        </div>
+      </div>
+
+      <!-- Completed Celebratory State -->
+      <div id="exportCompleteState" class="hidden">
+        <div id="exportSuccessBadge" class="w-16 h-16 mx-auto rounded-full bg-[#C8F902] border-2 border-[#141413] flex items-center justify-center text-3xl mb-4 shadow-tactileSm">
+          🎉
+        </div>
+        <div class="inline-block font-mono text-[10px] font-bold uppercase px-3 py-1 rounded-full bg-[#FAF8F3] border border-[#141413] mb-2">
+          RENDER COMPLETE • READY TO PUBLISH
+        </div>
+        <h3 class="font-display font-extrabold text-2xl mb-1" id="exportDoneTitle">Xuất File Thành Công!</h3>
+        <p class="text-xs text-neutral-500 mb-5" id="exportDoneSummary">solarcut_campaign_9x16_1080p.mp4 • 7.4 MB</p>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <button id="downloadSnapshotBtn" class="btn-tactile flex-1 bg-[#C8F902] text-[#141413] py-3 px-4 rounded-full font-display font-extrabold text-xs">
+            Tải Frame / Asset Về Máy ↓
+          </button>
+          <button id="doneModalBtn" class="btn-tactile bg-[#FAF8F3] text-[#141413] py-3 px-4 rounded-full font-display font-bold text-xs">
+            Tiếp tục Edit
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // SOLAR CUT // 2026 — UNIFIED INTERACTIVE STUDIO ENGINE
+    // =========================================================================
+
+    const ROUTES = {
+      '/videos/crop': {
+        id: 'crop',
+        accent: '#C8F902',
+        textOnAccent: '#141413',
+        exportLabel: 'Export Crop',
+        filePrefix: 'solarcut_crop',
+      },
+      '/videos/trim': {
+        id: 'trim',
+        accent: '#FF5A36',
+        textOnAccent: '#FFFFFF',
+        exportLabel: 'Export Trim',
+        filePrefix: 'solarcut_hook_trim',
+      },
+      '/videos/merge': {
+        id: 'merge',
+        accent: '#2B6BFF',
+        textOnAccent: '#FFFFFF',
+        exportLabel: 'Export Storyboard',
+        filePrefix: 'solarcut_merged_campaign',
+      },
+      '/videos/extract-audio': {
+        id: 'extract-audio',
+        accent: '#8B5CF6',
+        textOnAccent: '#FFFFFF',
+        exportLabel: 'Export Audio',
+        filePrefix: 'solarcut_extracted_audio',
+      },
+      '/videos/resize': {
+        id: 'resize',
+        accent: '#FFB800',
+        textOnAccent: '#141413',
+        exportLabel: 'Export Resized',
+        filePrefix: 'solarcut_resized',
+      },
+      '/videos/convert': {
+        id: 'convert',
+        accent: '#00D285',
+        textOnAccent: '#141413',
+        exportLabel: 'Export Converted',
+        filePrefix: 'solarcut_converted',
+      },
+    };
+
+    const state = {
+      currentRoute: '/videos/crop',
+      hasUploadedVideo: false,
+      uploadedVideoName: '',
+      // Crop State
+      crop: {
+        x: 28, // %
+        y: 8,  // %
+        w: 44, // %
+        h: 84, // %
+        ratio: '9:16',
+        safeZone: false,
+      },
+      // Trim State
+      trim: {
+        total: 30,
+        start: 1.0,
+        end: 7.0,
+        playhead: 1.0,
+        playing: true,
+      },
+      // Merge State
+      merge: {
+        playing: true,
+        elapsed: 0,
+        clips: [
+          { id: 'c1', title: '01. Product Hero Reveal', duration: 4.0, color: '#FF5A36', tag: 'HOOK', transitionAfter: 'Whip Pan' },
+          { id: 'c2', title: '02. Lifestyle Motion Cut', duration: 4.5, color: '#2B6BFF', tag: 'STORY', transitionAfter: 'Smooth Dissolve' },
+          { id: 'c3', title: '03. Flash Sale CTA Endcard', duration: 3.5, color: '#C8F902', tag: 'CTA', transitionAfter: null },
+        ],
+      },
+      // Audio State
+      audio: {
+        playing: false,
+        format: 'MP3 320kbps',
+        progress: 0.28,
+        vocalBoost: false,
+        peaks: Array.from({ length: 72 }, (_, i) => 0.25 + Math.abs(Math.sin(i * 0.35) * 0.55) + ((i * 17) % 10) * 0.02),
+      },
+      // Resize State
+      resize: {
+        dim: '1080x1920',
+        fit: 'blur',
+        socialMockup: false,
+      },
+      // Convert State
+      convert: {
+        codec: 'mp4',
+        quality: 75,
+        rawSizeMB: 28.4,
+      },
+    };
+
+    const uploadedVideoEl = document.getElementById('uploadedVideoElement');
+
+    // =========================================================================
+    // 1. ROUTER & MAGNETIC CONTEXT-AWARE HEADER
+    // =========================================================================
+    function switchRoute(routePath) {
+      if (!ROUTES[routePath]) routePath = '/videos/crop';
+      state.currentRoute = routePath;
+      const cfg = ROUTES[routePath];
+
+      // Update URL hash cleanly without page reload
+      try {
+        window.history.replaceState(null, '', '#' + routePath);
+      } catch (e) {}
+
+      // Update live route indicators
+      document.getElementById('liveRoutePath').textContent = routePath;
+      document.getElementById('liveRoutePath').style.backgroundColor = cfg.accent + '45';
+      document.getElementById('routeUrlDot').style.backgroundColor = cfg.accent;
+      document.getElementById('mobileRoutePath').textContent = routePath;
+      document.getElementById('mobileRouteDot').style.backgroundColor = cfg.accent;
+
+      // Update Magnetic Export Pill
+      const exportBtn = document.getElementById('magneticExportBtn');
+      exportBtn.style.backgroundColor = cfg.accent;
+      exportBtn.style.color = cfg.textOnAccent;
+      document.getElementById('exportBtnText').textContent = cfg.exportLabel;
+
+      // Update Route Tabs Styling
+      document.querySelectorAll('.route-tab').forEach((btn) => {
+        const isActive = btn.dataset.route === routePath;
+        if (isActive) {
+          btn.className = 'route-tab btn-tactile px-3.5 py-2 rounded-full font-display font-bold text-xs sm:text-[13px] flex items-center gap-1.5 whitespace-nowrap';
+          btn.style.backgroundColor = cfg.accent;
+          btn.style.color = cfg.textOnAccent;
+        } else {
+          btn.className = 'route-tab px-3.5 py-2 rounded-full font-display font-bold text-xs sm:text-[13px] flex items-center gap-1.5 whitespace-nowrap bg-[#FAF8F3] text-[#141413] border-2 border-transparent hover:border-[#141413] transition-all';
+          btn.style.backgroundColor = '';
+          btn.style.color = '';
+        }
+      });
+
+      // Toggle View Sections
+      document.querySelectorAll('.route-view').forEach((sec) => sec.classList.add('hidden'));
+      const activeView = document.getElementById('view-' + cfg.id);
+      if (activeView) {
+        activeView.classList.remove('hidden');
+        activeView.classList.remove('panel-enter');
+        void activeView.offsetWidth;
+        activeView.classList.add('panel-enter');
+      }
+
+      // Stop audio synth if leaving extract-audio
+      if (routePath !== '/videos/extract-audio' && state.audio.playing) {
+        toggleAudioPlayback(false);
+      }
+    }
+
+    document.querySelectorAll('.route-tab').forEach((btn) => {
+      btn.addEventListener('click', () => switchRoute(btn.dataset.route));
+    });
+
+    // =========================================================================
+    // 2. LOCAL VIDEO FILE UPLOAD SUPPORT
+    // =========================================================================
+    document.getElementById('uploadMediaBtn').addEventListener('click', () => {
+      document.getElementById('localVideoInput').click();
+    });
+
+    document.getElementById('localVideoInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      uploadedVideoEl.src = url;
+      uploadedVideoEl.play().catch(() => {});
+      state.hasUploadedVideo = true;
+      state.uploadedVideoName = file.name;
+      document.getElementById('uploadBtnLabel').textContent = file.name.slice(0, 14) + (file.name.length > 14 ? '…' : '');
+    });
+
+    // =========================================================================
+    // 3. PROCEDURAL 60FPS CREATIVE-MARKETING VIDEO RENDERER
+    // =========================================================================
+    function drawCreativeMarketingFrame(ctx, w, h, timeSec, sceneVariant = 0) {
+      if (state.hasUploadedVideo && uploadedVideoEl.readyState >= 2) {
+        // Draw real uploaded video with cover fit
+        const vw = uploadedVideoEl.videoWidth || 1280;
+        const vh = uploadedVideoEl.videoHeight || 720;
+        const scale = Math.max(w / vw, h / vh);
+        const dw = vw * scale;
+        const dh = vh * scale;
+        ctx.drawImage(uploadedVideoEl, (w - dw) / 2, (h - dh) / 2, dw, dh);
+        return;
+      }
+
+      // High-craft sunlit kinetic creative campaign animation (60fps)
+      const palettes = [
+        { bg1: '#FF5A36', bg2: '#FFB800', pill: '#C8F902', headline: 'SOLAR DROP // 26', sub: 'NEXT-GEN CREATIVE STUDIO' },
+        { bg1: '#2B6BFF', bg2: '#8B5CF6', pill: '#C8F902', headline: 'VIRAL MOTION', sub: 'DESIGNED FOR ATTENTION' },
+        { bg1: '#00D285', bg2: '#C8F902', pill: '#141413', headline: 'HIGH-TASTE ADS', sub: 'ZERO BORING TEMPLATES' },
+      ];
+      const pal = palettes[sceneVariant % palettes.length];
+
+      // Vivid Gradient Backdrop
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, pal.bg1);
+      grad.addColorStop(1, pal.bg2);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Animated Floating Bauhaus / Editorial Shapes
+      ctx.save();
+      const cx = w * 0.5 + Math.cos(timeSec * 1.4) * (w * 0.12);
+      const cy = h * 0.48 + Math.sin(timeSec * 1.8) * (h * 0.08);
+      const radius = Math.min(w, h) * 0.28;
+
+      // Sunburst ring
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius * (1 + Math.sin(timeSec * 3) * 0.04), 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+      ctx.fill();
+
+      // Rotating Editorial Card inside Video
+      ctx.translate(cx, cy);
+      ctx.rotate(Math.sin(timeSec * 1.1) * 0.07);
+
+      const cardW = Math.min(w * 0.58, 360);
+      const cardH = Math.min(h * 0.52, 220);
+
+      // Shadow
+      ctx.fillStyle = '#141413';
+      roundRectPath(ctx, -cardW / 2 + 6, -cardH / 2 + 6, cardW, cardH, 22);
+      ctx.fill();
+
+      // Card Face
+      ctx.fillStyle = '#FAF8F3';
+      roundRectPath(ctx, -cardW / 2, -cardH / 2, cardW, cardH, 22);
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#141413';
+      ctx.stroke();
+
+      // Top Pill inside Video Card
+      const pillW = Math.min(cardW * 0.65, 190);
+      ctx.fillStyle = '#C8F902';
+      roundRectPath(ctx, -pillW / 2, -cardH / 2 + 18, pillW, 24, 12);
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#141413';
+      ctx.font = '700 10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(pal.sub, 0, -cardH / 2 + 33);
+
+      // Kinetic Main Headline
+      ctx.font = `800 ${Math.max(16, Math.floor(cardW * 0.11))}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillStyle = '#141413';
+      ctx.fillText(pal.headline, 0, 8);
+
+      // Animated Equalizer Bars inside Video
+      const barCount = 9;
+      const barGap = 8;
+      const totalBarsW = barCount * 6 + (barCount - 1) * barGap;
+      for (let i = 0; i < barCount; i++) {
+        const bh = 12 + Math.abs(Math.sin(timeSec * 5 + i * 0.8)) * 26;
+        ctx.fillStyle = i % 2 === 0 ? '#FF5A36' : '#2B6BFF';
+        roundRectPath(ctx, -totalBarsW / 2 + i * (6 + barGap), cardH / 2 - 22 - bh, 6, bh, 3);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Corner Live Timecode Watermark
+      ctx.fillStyle = 'rgba(20,20,19,0.75)';
+      roundRectPath(ctx, 14, 14, 96, 24, 12);
+      ctx.fill();
+      ctx.fillStyle = '#C8F902';
+      ctx.font = '700 11px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(`REC ${timeSec.toFixed(1)}s`, 24, 30);
+    }
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    // =========================================================================
+    // 4. VIEW 1: /videos/crop INTERACTIVE VIEWFINDER LOGIC
+    // =========================================================================
+    const cropBox = document.getElementById('cropBox');
+    const cropStage = document.getElementById('cropStageContainer');
+
+    function updateCropUI() {
+      cropBox.style.left = state.crop.x + '%';
+      cropBox.style.top = state.crop.y + '%';
+      cropBox.style.width = state.crop.w + '%';
+      cropBox.style.height = state.crop.h + '%';
+
+      const dimsMap = {
+        '9:16': '9:16 • 1080×1920',
+        '4:5': '4:5 • 1080×1350',
+        '1:1': '1:1 • 1080×1080',
+        '16:9': '16:9 • 1920×1080',
+        free: `FREE • ${Math.round(state.crop.w * 19.2)}×${Math.round(state.crop.h * 10.8)}`,
+      };
+      document.getElementById('cropLiveDims').textContent = dimsMap[state.crop.ratio] || dimsMap.free;
+      document.getElementById('cropPosTelemetry').textContent = `${Math.round(state.crop.x)}%, ${Math.round(state.crop.y)}%`;
+      document.getElementById('cropScaleTelemetry').textContent = `${Math.round(state.crop.w)}% × ${Math.round(state.crop.h)}%`;
+      document.getElementById('cropSafeTelemetry').textContent = state.crop.safeZone ? 'ACTIVE' : 'OFF';
+    }
+
+    function applyCropPreset(ratio) {
+      state.crop.ratio = ratio;
+      // Stage aspect is 16:10 (1.6)
+      const stageAspect = 1.6;
+      let targetAspect = null;
+      if (ratio === '9:16') targetAspect = 9 / 16;
+      if (ratio === '4:5') targetAspect = 4 / 5;
+      if (ratio === '1:1') targetAspect = 1;
+      if (ratio === '16:9') targetAspect = 16 / 9;
+
+      if (targetAspect) {
+        let h = 82;
+        let w = (h * targetAspect) / stageAspect;
+        if (w > 88) {
+          w = 88;
+          h = (w * stageAspect) / targetAspect;
+        }
+        state.crop.w = Math.max(18, Math.min(92, w));
+        state.crop.h = Math.max(20, Math.min(92, h));
+        state.crop.x = (100 - state.crop.w) / 2;
+        state.crop.y = (100 - state.crop.h) / 2;
+      }
+
+      document.querySelectorAll('.crop-ratio-btn').forEach((btn) => {
+        const active = btn.dataset.ratio === ratio;
+        btn.style.backgroundColor = active ? '#C8F902' : '#FAF8F3';
+      });
+      updateCropUI();
+    }
+
+    document.querySelectorAll('.crop-ratio-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyCropPreset(btn.dataset.ratio));
+    });
+
+    document.getElementById('centerCropBtn').addEventListener('click', () => {
+      state.crop.x = (100 - state.crop.w) / 2;
+      state.crop.y = (100 - state.crop.h) / 2;
+      updateCropUI();
+    });
+
+    document.getElementById('toggleSafeZoneBtn').addEventListener('click', () => {
+      state.crop.safeZone = !state.crop.safeZone;
+      const overlay = document.getElementById('safeZoneOverlay');
+      const dot = document.getElementById('safeZoneIndicator');
+      if (state.crop.safeZone) {
+        overlay.classList.remove('hidden');
+        dot.style.backgroundColor = '#C8F902';
+      } else {
+        overlay.classList.add('hidden');
+        dot.style.backgroundColor = '#FFFFFF';
+      }
+      updateCropUI();
+    });
+
+    // Pointer Drag & Resize for Crop Box
+    let cropDragMode = null;
+    let dragStartPointer = { x: 0, y: 0 };
+    let dragStartCrop = { x: 0, y: 0, w: 0, h: 0 };
+
+    function onCropPointerDown(e) {
+      const handle = e.target.dataset.handle;
+      cropDragMode = handle || 'move';
+      const pt = e.touches ? e.touches[0] : e;
+      dragStartPointer = { x: pt.clientX, y: pt.clientY };
+      dragStartCrop = { ...state.crop };
+      e.preventDefault();
+    }
+
+    function onCropPointerMove(e) {
+      if (!cropDragMode) return;
+      const pt = e.touches ? e.touches[0] : e;
+      const rect = cropStage.getBoundingClientRect();
+      const dxPct = ((pt.clientX - dragStartPointer.x) / rect.width) * 100;
+      const dyPct = ((pt.clientY - dragStartPointer.y) / rect.height) * 100;
+
+      if (cropDragMode === 'move') {
+        state.crop.x = Math.max(0, Math.min(100 - dragStartCrop.w, dragStartCrop.x + dxPct));
+        state.crop.y = Math.max(0, Math.min(100 - dragStartCrop.h, dragStartCrop.y + dyPct));
+      } else {
+        // Resize corners
+        state.crop.ratio = 'free';
+        document.querySelectorAll('.crop-ratio-btn').forEach((b) => {
+          b.style.backgroundColor = b.dataset.ratio === 'free' ? '#C8F902' : '#FAF8F3';
+        });
+
+        let nx = dragStartCrop.x;
+        let ny = dragStartCrop.y;
+        let nw = dragStartCrop.w;
+        let nh = dragStartCrop.h;
+
+        if (cropDragMode.includes('e')) {
+          nw = Math.max(16, Math.min(100 - nx, dragStartCrop.w + dxPct));
+        }
+        if (cropDragMode.includes('s')) {
+          nh = Math.max(18, Math.min(100 - ny, dragStartCrop.h + dyPct));
+        }
+        if (cropDragMode.includes('w')) {
+          const maxShift = dragStartCrop.w - 16;
+          const shift = Math.max(-dragStartCrop.x, Math.min(maxShift, dxPct));
+          nx = dragStartCrop.x + shift;
+          nw = dragStartCrop.w - shift;
+        }
+        if (cropDragMode.includes('n')) {
+          const maxShift = dragStartCrop.h - 18;
+          const shift = Math.max(-dragStartCrop.y, Math.min(maxShift, dyPct));
+          ny = dragStartCrop.y + shift;
+          nh = dragStartCrop.h - shift;
+        }
+        state.crop.x = nx;
+        state.crop.y = ny;
+        state.crop.w = nw;
+        state.crop.h = nh;
+      }
+      updateCropUI();
+    }
+
+    function onCropPointerUp() {
+      cropDragMode = null;
+    }
+
+    cropBox.addEventListener('mousedown', onCropPointerDown);
+    cropBox.addEventListener('touchstart', onCropPointerDown, { passive: false });
+    window.addEventListener('mousemove', onCropPointerMove);
+    window.addEventListener('touchmove', onCropPointerMove, { passive: false });
+    window.addEventListener('mouseup', onCropPointerUp);
+    window.addEventListener('touchend', onCropPointerUp);
+
+    // =========================================================================
+    // 5. VIEW 2: /videos/trim TACTILE FILMSTRIP CAPSULE
+    // =========================================================================
+    function formatTimecode(sec) {
+      const mins = Math.floor(sec / 60);
+      const rem = sec % 60;
+      const whole = Math.floor(rem);
+      const hundredths = Math.floor((rem - whole) * 100);
+      return `${String(mins).padStart(2, '0')}:${String(whole).padStart(2, '0')}.${String(hundredths).padStart(2, '0')}`;
+    }
+
+    function buildFilmstripThumbnails() {
+      const container = document.getElementById('filmstripFrames');
+      const colors = ['#FF5A36', '#FFB800', '#C8F902', '#2B6BFF', '#8B5CF6', '#00D285', '#FF5A36', '#FFB800', '#2B6BFF', '#C8F902'];
+      container.innerHTML = colors
+        .map(
+          (c, i) => `
+          <div class="h-full rounded-xl border border-[#141413]/30 flex flex-col justify-between p-1.5" style="background:${c}35">
+            <span class="font-mono text-[9px] font-bold text-[#141413]/70">${i * 3}s</span>
+            <div class="w-full h-1.5 rounded-full" style="background:${c}"></div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function updateTrimUI() {
+      const startPct = (state.trim.start / state.trim.total) * 100;
+      const endPct = (state.trim.end / state.trim.total) * 100;
+      const playPct = (state.trim.playhead / state.trim.total) * 100;
+
+      document.getElementById('trimDimLeft').style.width = startPct + '%';
+      document.getElementById('trimDimRight').style.width = 100 - endPct + '%';
+      document.getElementById('trimSelectionBox').style.left = startPct + '%';
+      document.getElementById('trimSelectionBox').style.width = endPct - startPct + '%';
+      document.getElementById('trimHandleStart').style.left = startPct + '%';
+      document.getElementById('trimHandleEnd').style.left = endPct + '%';
+      document.getElementById('trimPlayheadNeedle').style.left = playPct + '%';
+
+      const dur = Math.max(0.5, state.trim.end - state.trim.start);
+      document.getElementById('trimDurationBig').innerHTML = `${formatTimecode(dur)}<span class="text-base text-neutral-400 ml-1">sec</span>`;
+      document.getElementById('trimStartReadout').textContent = formatTimecode(state.trim.start);
+      document.getElementById('trimEndReadout').textContent = formatTimecode(state.trim.end);
+      document.getElementById('trimPlayheadBadge').textContent = formatTimecode(state.trim.playhead);
+    }
+
+    let trimDragTarget = null;
+    const filmstripTrack = document.getElementById('filmstripTrack');
+
+    function getTimeFromFilmstripEvent(e) {
+      const pt = e.touches ? e.touches[0] : e;
+      const rect = filmstripTrack.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (pt.clientX - rect.left) / rect.width));
+      return ratio * state.trim.total;
+    }
+
+    document.getElementById('trimHandleStart').addEventListener('mousedown', (e) => {
+      trimDragTarget = 'start';
+      e.stopPropagation();
+    });
+    document.getElementById('trimHandleStart').addEventListener('touchstart', (e) => {
+      trimDragTarget = 'start';
+      e.stopPropagation();
+    }, { passive: true });
+
+    document.getElementById('trimHandleEnd').addEventListener('mousedown', (e) => {
+      trimDragTarget = 'end';
+      e.stopPropagation();
+    });
+    document.getElementById('trimHandleEnd').addEventListener('touchstart', (e) => {
+      trimDragTarget = 'end';
+      e.stopPropagation();
+    }, { passive: true });
+
+    filmstripTrack.addEventListener('mousedown', (e) => {
+      if (trimDragTarget) return;
+      trimDragTarget = 'scrub';
+      state.trim.playhead = getTimeFromFilmstripEvent(e);
+      updateTrimUI();
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!trimDragTarget) return;
+      const t = getTimeFromFilmstripEvent(e);
+      if (trimDragTarget === 'start') {
+        state.trim.start = Math.min(t, state.trim.end - 1.0);
+        state.trim.playhead = state.trim.start;
+      } else if (trimDragTarget === 'end') {
+        state.trim.end = Math.max(t, state.trim.start + 1.0);
+      } else if (trimDragTarget === 'scrub') {
+        state.trim.playhead = t;
+      }
+      updateTrimUI();
+    });
+
+    window.addEventListener('touchmove', (e) => {
+      if (!trimDragTarget) return;
+      const t = getTimeFromFilmstripEvent(e);
+      if (trimDragTarget === 'start') {
+        state.trim.start = Math.min(t, state.trim.end - 1.0);
+        state.trim.playhead = state.trim.start;
+      } else if (trimDragTarget === 'end') {
+        state.trim.end = Math.max(t, state.trim.start + 1.0);
+      } else if (trimDragTarget === 'scrub') {
+        state.trim.playhead = t;
+      }
+      updateTrimUI();
+    }, { passive: true });
+
+    window.addEventListener('mouseup', () => { trimDragTarget = null; });
+    window.addEventListener('touchend', () => { trimDragTarget = null; });
+
+    document.querySelectorAll('.trim-snap-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const snapDur = parseFloat(btn.dataset.snap);
+        state.trim.end = Math.min(state.trim.total, state.trim.start + snapDur);
+        if (state.trim.end - state.trim.start < snapDur) {
+          state.trim.start = Math.max(0, state.trim.end - snapDur);
+        }
+        state.trim.playhead = state.trim.start;
+
+        document.querySelectorAll('.trim-snap-btn').forEach((b) => {
+          const active = b === btn;
+          b.style.backgroundColor = active ? '#FF5A36' : '#FAF8F3';
+          b.style.color = active ? '#FFFFFF' : '#141413';
+        });
+        updateTrimUI();
+      });
+    });
+
+    document.getElementById('trimPlayBtn').addEventListener('click', () => {
+      state.trim.playing = !state.trim.playing;
+      document.getElementById('trimPlayIcon').textContent = state.trim.playing ? '⏸' : '▶';
+      document.getElementById('trimPlayLabel').textContent = state.trim.playing ? 'Playing Loop' : 'Paused';
+    });
+
+    document.getElementById('resetTrimBtn').addEventListener('click', () => {
+      state.trim.start = 0;
+      state.trim.end = 30;
+      state.trim.playhead = 0;
+      updateTrimUI();
+    });
+
+    // =========================================================================
+    // 6. VIEW 3: /videos/merge STORYBOARD CARD DECK & TRANSITION PILLS
+    // =========================================================================
+    const TRANSITION_TYPES = ['Hard Cut', 'Whip Pan', 'Smooth Dissolve', 'Flash Pop'];
+
+    function renderMergeDeck() {
+      const deck = document.getElementById('storyboardDeck');
+      const totalDur = state.merge.clips.reduce((acc, c) => acc + c.duration, 0);
+      document.getElementById('mergeClipCountBadge').textContent = `${state.merge.clips.length} CLIPS`;
+      document.getElementById('mergeSummaryDuration').textContent = `00:${totalDur.toFixed(1)}s`;
+      document.getElementById('mergeTotalTimeBadge').textContent = `${totalDur.toFixed(1)}s`;
+
+      // Progress Segments
+      const segWrap = document.getElementById('mergeProgressSegments');
+      segWrap.innerHTML = state.merge.clips
+        .map(
+          (clip, idx) => `
+          <div class="h-full rounded-full border border-[#141413] overflow-hidden bg-neutral-200" style="flex:${clip.duration}">
+            <div id="mergeSegFill-${idx}" class="h-full transition-all duration-75" style="width:0%; background:${clip.color}"></div>
+          </div>
+        `
+        )
+        .join('');
+
+      // Deck Cards + Transition Pills
+      deck.innerHTML = state.merge.clips
+        .map((clip, index) => {
+          const isLast = index === state.merge.clips.length - 1;
+          const transitionPill = !isLast
+            ? `
+            <div class="flex lg:flex-col items-center justify-center my-1 lg:my-0 shrink-0">
+              <button data-trans-idx="${index}" class="merge-trans-btn btn-tactile bg-[#FAF8F3] hover:bg-[#2B6BFF] hover:text-white px-3 py-1.5 rounded-full font-mono text-[11px] font-bold flex items-center gap-1 whitespace-nowrap">
+                <span>⚡</span>
+                <span>${clip.transitionAfter || 'Whip Pan'}</span>
+              </button>
+            </div>
+          `
+            : '';
+
+          return `
+            <div class="flex-1 min-w-[230px] bg-[#FAF8F3] border-2 border-[#141413] rounded-[24px] p-4 flex flex-col justify-between shadow-tactileSm">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-0.5 rounded-full border border-[#141413] font-mono text-[10px] font-extrabold" style="background:${clip.color}; color:${clip.color === '#C8F902' ? '#141413' : '#FFFFFF'}">
+                    ${clip.tag}
+                  </span>
+                  <div class="flex items-center gap-1">
+                    ${
+                      index > 0
+                        ? `<button data-move-left="${index}" class="w-7 h-7 rounded-full bg-white border border-[#141413] text-xs font-bold hover:bg-[#141413] hover:text-white">←</button>`
+                        : ''
+                    }
+                    ${
+                      !isLast
+                        ? `<button data-move-right="${index}" class="w-7 h-7 rounded-full bg-white border border-[#141413] text-xs font-bold hover:bg-[#141413] hover:text-white">→</button>`
+                        : ''
+                    }
+                    ${
+                      state.merge.clips.length > 2
+                        ? `<button data-remove-clip="${index}" class="w-7 h-7 rounded-full bg-white border border-[#141413] text-xs font-bold text-[#FF5A36] hover:bg-[#FF5A36] hover:text-white">✕</button>`
+                        : ''
+                    }
+                  </div>
+                </div>
+                <div class="font-display font-extrabold text-sm mb-1">${clip.title}</div>
+                <div class="font-mono text-xs text-neutral-500">Duration: <strong>${clip.duration.toFixed(1)}s</strong></div>
+              </div>
+
+              <div class="mt-4 pt-2.5 border-t border-neutral-300 flex items-center justify-between text-[11px] font-mono">
+                <span>SLOT #0${index + 1}</span>
+                <span class="text-[#2B6BFF] font-bold">1080p60</span>
+              </div>
+            </div>
+            ${transitionPill}
+          `;
+        })
+        .join('');
+
+      // Attach listeners
+      deck.querySelectorAll('.merge-trans-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.transIdx, 10);
+          const current = state.merge.clips[idx].transitionAfter || 'Whip Pan';
+          const next = TRANSITION_TYPES[(TRANSITION_TYPES.indexOf(current) + 1) % TRANSITION_TYPES.length];
+          state.merge.clips[idx].transitionAfter = next;
+          renderMergeDeck();
+        });
+      });
+
+      deck.querySelectorAll('[data-move-left]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.moveLeft, 10);
+          const temp = state.merge.clips[idx - 1];
+          state.merge.clips[idx - 1] = state.merge.clips[idx];
+          state.merge.clips[idx] = temp;
+          renderMergeDeck();
+        });
+      });
+
+      deck.querySelectorAll('[data-move-right]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.moveRight, 10);
+          const temp = state.merge.clips[idx + 1];
+          state.merge.clips[idx + 1] = state.merge.clips[idx];
+          state.merge.clips[idx] = temp;
+          renderMergeDeck();
+        });
+      });
+
+      deck.querySelectorAll('[data-remove-clip]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.removeClip, 10);
+          state.merge.clips.splice(idx, 1);
+          renderMergeDeck();
+        });
+      });
+    }
+
+    document.getElementById('addCampaignClipBtn').addEventListener('click', () => {
+      const samples = [
+        { title: '04. Social Proof Testimonial', duration: 3.5, color: '#8B5CF6', tag: 'UGC' },
+        { title: '05. Unboxing Close-Up', duration: 4.0, color: '#00D285', tag: 'MACRO' },
+        { title: '06. Limited Drop Countdown', duration: 3.0, color: '#FFB800', tag: 'FOMO' },
+      ];
+      const pick = samples[state.merge.clips.length % samples.length];
+      if (state.merge.clips.length > 0) {
+        state.merge.clips[state.merge.clips.length - 1].transitionAfter = 'Whip Pan';
+      }
+      state.merge.clips.push({
+        id: 'c' + Date.now(),
+        title: `0${state.merge.clips.length + 1}. ${pick.title.slice(4)}`,
+        duration: pick.duration,
+        color: pick.color,
+        tag: pick.tag,
+        transitionAfter: null,
+      });
+      renderMergeDeck();
+    });
+
+    document.getElementById('mergePlayToggle').addEventListener('click', () => {
+      state.merge.playing = !state.merge.playing;
+      document.getElementById('mergePlayToggle').textContent = state.merge.playing ? '⏸' : '▶';
+    });
+
+    // =========================================================================
+    // 7. VIEW 4: /videos/extract-audio & WEB AUDIO API SYNTHESIZER
+    // =========================================================================
+    let audioCtx = null;
+    let synthInterval = null;
+
+    function playCreativeSynthPulse() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const notes = [261.63, 329.63, 392.0, 493.88, 523.25, 392.0, 329.63, 293.66];
+        let step = 0;
+        synthInterval = setInterval(() => {
+          if (!state.audio.playing || !audioCtx) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = state.audio.vocalBoost ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(notes[step % notes.length], now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.25);
+          step++;
+        }, 260);
+      } catch (err) {}
+    }
+
+    function toggleAudioPlayback(forceState) {
+      state.audio.playing = typeof forceState === 'boolean' ? forceState : !state.audio.playing;
+      const vinyl = document.getElementById('vinylDisc');
+      const icon = document.getElementById('audioPlayIcon');
+      const text = document.getElementById('audioPlayText');
+
+      if (state.audio.playing) {
+        vinyl.classList.remove('animate-vinyl-paused');
+        vinyl.classList.add('animate-vinyl');
+        icon.textContent = '⏸';
+        text.textContent = 'Đang Phát Sóng Âm...';
+        playCreativeSynthPulse();
+      } else {
+        vinyl.classList.remove('animate-vinyl');
+        vinyl.classList.add('animate-vinyl-paused');
+        icon.textContent = '▶';
+        text.textContent = 'Nghe Thử Beat Tách (Web Audio)';
+        if (synthInterval) {
+          clearInterval(synthInterval);
+          synthInterval = null;
+        }
+      }
+    }
+
+    document.getElementById('audioPlaySynthBtn').addEventListener('click', () => toggleAudioPlayback());
+
+    document.querySelectorAll('.audio-fmt-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.audio.format = btn.dataset.format;
+        const sizeMap = { 'MP3 320kbps': '4.2 MB', 'WAV Lossless': '24.8 MB', 'AAC Web': '2.6 MB' };
+        document.getElementById('audioActiveFmtBadge').textContent = `OUTPUT: ${state.audio.format} • ${sizeMap[state.audio.format]}`;
+        document.querySelectorAll('.audio-fmt-btn').forEach((b) => {
+          const active = b === btn;
+          b.style.backgroundColor = active ? '#8B5CF6' : '#FAF8F3';
+          b.style.color = active ? '#FFFFFF' : '#141413';
+        });
+      });
+    });
+
+    document.getElementById('vocalBoostToggle').addEventListener('click', (e) => {
+      state.audio.vocalBoost = !state.audio.vocalBoost;
+      e.target.textContent = state.audio.vocalBoost ? 'ON (CRISP)' : 'OFF';
+      e.target.style.backgroundColor = state.audio.vocalBoost ? '#8B5CF6' : '#FFFFFF';
+      e.target.style.color = state.audio.vocalBoost ? '#FFFFFF' : '#141413';
+    });
+
+    const waveformCanvas = document.getElementById('waveformCanvas');
+    waveformCanvas.addEventListener('click', (e) => {
+      const rect = waveformCanvas.getBoundingClientRect();
+      state.audio.progress = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      if (!state.audio.playing) toggleAudioPlayback(true);
+    });
+
+    // =========================================================================
+    // 8. VIEW 5: /videos/resize MULTI-PLATFORM STAGE
+    // =========================================================================
+    function updateResizeStage() {
+      const frame = document.getElementById('resizeStageFrame');
+      const tag = document.getElementById('resizeStageTag');
+      const dims = {
+        '1080x1920': { w: 230, h: 408, label: '1080 × 1920 px (9:16)' },
+        '1080x1080': { w: 320, h: 320, label: '1080 × 1080 px (1:1)' },
+        '1920x1080': { w: 420, h: 236, label: '1920 × 1080 px (16:9)' },
+        '1200x1500': { w: 280, h: 350, label: '1200 × 1500 px (4:5)' },
+      };
+      const pick = dims[state.resize.dim] || dims['1080x1920'];
+      frame.style.width = pick.w + 'px';
+      frame.style.height = pick.h + 'px';
+      tag.textContent = pick.label;
+
+      document.querySelectorAll('.resize-dim-btn').forEach((b) => {
+        b.style.backgroundColor = b.dataset.dim === state.resize.dim ? '#FFB800' : '#FAF8F3';
+      });
+      document.querySelectorAll('.resize-fit-btn').forEach((b) => {
+        b.style.backgroundColor = b.dataset.fit === state.resize.fit ? '#FFB800' : '#FAF8F3';
+      });
+    }
+
+    document.querySelectorAll('.resize-dim-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.resize.dim = btn.dataset.dim;
+        updateResizeStage();
+      });
+    });
+
+    document.querySelectorAll('.resize-fit-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.resize.fit = btn.dataset.fit;
+        updateResizeStage();
+      });
+    });
+
+    document.getElementById('toggleSocialMockupBtn').addEventListener('click', () => {
+      state.resize.socialMockup = !state.resize.socialMockup;
+      const ov = document.getElementById('socialMockupOverlay');
+      const dot = document.getElementById('socialMockupDot');
+      if (state.resize.socialMockup) {
+        ov.classList.remove('hidden');
+        dot.style.backgroundColor = '#FFB800';
+      } else {
+        ov.classList.add('hidden');
+        dot.style.backgroundColor = '#A3A3A3';
+      }
+    });
+
+    // =========================================================================
+    // 9. VIEW 6: /videos/convert FORMAT ALCHEMY & COMPRESSION CALCULATOR
+    // =========================================================================
+    function updateConvertCalculator() {
+      const codecFactor = {
+        mp4: { mult: 0.33, bitrateBase: 6.4, compat: '99.8%' },
+        webm: { mult: 0.22, bitrateBase: 4.1, compat: '96.4%' },
+        mov: { mult: 1.15, bitrateBase: 28.0, compat: '92.0%' },
+        gif: { mult: 0.48, bitrateBase: 8.5, compat: '100%' },
+      };
+      const cfg = codecFactor[state.convert.codec] || codecFactor.mp4;
+      const qRatio = state.convert.quality / 100;
+      const estSize = Math.max(1.2, state.convert.rawSizeMB * cfg.mult * (0.4 + qRatio * 0.6));
+      const savings = Math.round((1 - estSize / state.convert.rawSizeMB) * 100);
+      const bitrate = (cfg.bitrateBase * (0.45 + qRatio * 0.55)).toFixed(1);
+
+      const labelTier = state.convert.quality < 45 ? 'COMPACT' : state.convert.quality <= 80 ? 'BALANCED' : 'MASTER';
+      document.getElementById('qualityPercentBadge').textContent = `${state.convert.quality}% ${labelTier}`;
+      document.getElementById('convertSizeCalc').textContent = `${estSize.toFixed(1)} MB`;
+      document.getElementById('convertSavingsBadge').textContent =
+        savings >= 0 ? `-${savings}% SAVED` : `+${Math.abs(savings)}% PRO-RAW`;
+      document.getElementById('convertBitrateCalc').textContent = `${bitrate} Mbps`;
+      document.getElementById('convertCompatCalc').textContent = cfg.compat;
+
+      document.querySelectorAll('.convert-card').forEach((card) => {
+        card.style.backgroundColor = card.dataset.codec === state.convert.codec ? '#00D285' : '#FAF8F3';
+      });
+    }
+
+    document.querySelectorAll('.convert-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        state.convert.codec = card.dataset.codec;
+        updateConvertCalculator();
+      });
+    });
+
+    document.getElementById('qualitySlider').addEventListener('input', (e) => {
+      state.convert.quality = parseInt(e.target.value, 10);
+      updateConvertCalculator();
+    });
+
+    // =========================================================================
+    // 10. CELEBRATORY CONTEXT-AWARE EXPORT MODAL
+    // =========================================================================
+    let exportTimer = null;
+
+    document.getElementById('magneticExportBtn').addEventListener('click', () => {
+      const cfg = ROUTES[state.currentRoute];
+      const modal = document.getElementById('exportModal');
+      const progressState = document.getElementById('exportProgressState');
+      const completeState = document.getElementById('exportCompleteState');
+      const bar = document.getElementById('exportProgressBar');
+      const pctText = document.getElementById('exportPercentText');
+      const stepLabel = document.getElementById('exportStepLabel');
+
+      modal.classList.remove('hidden');
+      progressState.classList.remove('hidden');
+      completeState.classList.add('hidden');
+
+      document.getElementById('exportSpinnerBadge').style.backgroundColor = cfg.accent;
+      document.getElementById('exportSuccessBadge').style.backgroundColor = cfg.accent;
+      document.getElementById('downloadSnapshotBtn').style.backgroundColor = cfg.accent;
+      document.getElementById('downloadSnapshotBtn').style.color = cfg.textOnAccent;
+      bar.style.backgroundColor = cfg.accent;
+
+      let pct = 0;
+      clearInterval(exportTimer);
+      exportTimer = setInterval(() => {
+        pct += 8;
+        if (pct > 100) pct = 100;
+        bar.style.width = pct + '%';
+        pctText.textContent = pct + '%';
+        if (pct < 40) stepLabel.textContent = 'Analyzing keyframes...';
+        else if (pct < 80) stepLabel.textContent = 'Applying color & audio mastering...';
+        else stepLabel.textContent = 'Finalizing 60fps container...';
+
+        if (pct >= 100) {
+          clearInterval(exportTimer);
+          setTimeout(() => {
+            progressState.classList.add('hidden');
+            completeState.classList.remove('hidden');
+            document.getElementById('exportDoneSummary').textContent = `${cfg.filePrefix}_2026.${
+              state.currentRoute === '/videos/extract-audio'
+                ? state.audio.format.split(' ')[0].toLowerCase()
+                : state.currentRoute === '/videos/convert'
+                ? state.convert.codec
+                : 'mp4'
+            } • Ready for Campaign`;
+          }, 220);
+        }
+      }, 65);
+    });
+
+    function closeExportModal() {
+      clearInterval(exportTimer);
+      document.getElementById('exportModal').classList.add('hidden');
+    }
+
+    document.getElementById('closeExportModalBtn').addEventListener('click', closeExportModal);
+    document.getElementById('doneModalBtn').addEventListener('click', closeExportModal);
+
+    // Real PNG Snapshot Download of Current Canvas
+    document.getElementById('downloadSnapshotBtn').addEventListener('click', () => {
+      const cfg = ROUTES[state.currentRoute];
+      const canvasMap = {
+        crop: 'cropCanvas',
+        trim: 'trimCanvas',
+        merge: 'mergeCanvas',
+        'extract-audio': 'waveformCanvas',
+        resize: 'resizeCanvas',
+        convert: 'cropCanvas',
+      };
+      const targetCanvas = document.getElementById(canvasMap[cfg.id] || 'cropCanvas');
+      if (targetCanvas) {
+        const link = document.createElement('a');
+        link.download = `${cfg.filePrefix}_preview_2026.png`;
+        link.href = targetCanvas.toDataURL('image/png');
+        link.click();
+      }
+    });
+
+    // =========================================================================
+    // 11. UNIFIED 60FPS ANIMATION LOOP ACROSS ALL STUDIO CANVASES
+    // =========================================================================
+    function syncCanvasResolution(canvas) {
+      if (!canvas) return null;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return null;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const targetW = Math.floor(rect.width * dpr);
+      const targetH = Math.floor(rect.height * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: rect.width, h: rect.height };
+    }
+
+    let lastFrameTime = performance.now();
+
+    function masterRenderLoop(now) {
+      const dt = (now - lastFrameTime) / 1000;
+      lastFrameTime = now;
+      const t = now / 1000;
+
+      // 1. Render Crop Canvas
+      if (state.currentRoute === '/videos/crop') {
+        const c = syncCanvasResolution(document.getElementById('cropCanvas'));
+        if (c) drawCreativeMarketingFrame(c.ctx, c.w, c.h, t, 0);
+      }
+
+      // 2. Render Trim Canvas & Advance Playhead
+      if (state.currentRoute === '/videos/trim') {
+        if (state.trim.playing) {
+          state.trim.playhead += dt;
+          if (state.trim.playhead > state.trim.end || state.trim.playhead < state.trim.start) {
+            state.trim.playhead = state.trim.start;
+          }
+          updateTrimUI();
+        }
+        const c = syncCanvasResolution(document.getElementById('trimCanvas'));
+        if (c) drawCreativeMarketingFrame(c.ctx, c.w, c.h, state.trim.playhead, 1);
+      }
+
+      // 3. Render Merge Sequential Preview
+      if (state.currentRoute === '/videos/merge') {
+        const clips = state.merge.clips;
+        const totalDur = clips.reduce((s, cl) => s + cl.duration, 0) || 1;
+        if (state.merge.playing) {
+          state.merge.elapsed = (state.merge.elapsed + dt) % totalDur;
+        }
+        let acc = 0;
+        let activeIdx = 0;
+        for (let i = 0; i < clips.length; i++) {
+          const fillEl = document.getElementById(`mergeSegFill-${i}`);
+          if (state.merge.elapsed >= acc + clips[i].duration) {
+            if (fillEl) fillEl.style.width = '100%';
+          } else if (state.merge.elapsed >= acc) {
+            activeIdx = i;
+            const localPct = ((state.merge.elapsed - acc) / clips[i].duration) * 100;
+            if (fillEl) fillEl.style.width = localPct + '%';
+          } else {
+            if (fillEl) fillEl.style.width = '0%';
+          }
+          acc += clips[i].duration;
+        }
+        const activeClip = clips[activeIdx] || clips[0];
+        if (activeClip) {
+          document.getElementById('mergeActiveSceneBadge').textContent = `SCENE 0${activeIdx + 1}: ${activeClip.title.slice(4).toUpperCase()}`;
+        }
+        const c = syncCanvasResolution(document.getElementById('mergeCanvas'));
+        if (c) drawCreativeMarketingFrame(c.ctx, c.w, c.h, t, activeIdx);
+      }
+
+      // 4. Render Extract Audio Mini Video & Interactive Waveform
+      if (state.currentRoute === '/videos/extract-audio') {
+        const mini = syncCanvasResolution(document.getElementById('audioMiniCanvas'));
+        if (mini) drawCreativeMarketingFrame(mini.ctx, mini.w, mini.h, t, 2);
+
+        if (state.audio.playing) {
+          state.audio.progress = (state.audio.progress + dt * 0.08) % 1;
+        }
+        const wf = syncCanvasResolution(waveformCanvas);
+        if (wf) {
+          const { ctx, w, h } = wf;
+          ctx.clearRect(0, 0, w, h);
+          const count = state.audio.peaks.length;
+          const barW = Math.max(3, (w / count) * 0.62);
+          const gap = w / count;
+
+          for (let i = 0; i < count; i++) {
+            const ratio = i / count;
+            const liveBounce = state.audio.playing ? Math.abs(Math.sin(t * 7 + i * 0.45)) * 0.28 : 0;
+            const amp = Math.min(0.95, state.audio.peaks[i] + liveBounce);
+            const barH = amp * (h * 0.78);
+            const x = i * gap + (gap - barW) / 2;
+            const y = (h - barH) / 2;
+
+            ctx.fillStyle = ratio <= state.audio.progress ? '#8B5CF6' : '#D6D1C4';
+            roundRectPath(ctx, x, y, barW, barH, 4);
+            ctx.fill();
+          }
+
+          // Playhead vertical line
+          const px = state.audio.progress * w;
+          ctx.fillStyle = '#141413';
+          ctx.fillRect(px - 1.5, 4, 3, h - 8);
+        }
+      }
+
+      // 5. Render Resize Multi-Platform Stage with Fit Mode
+      if (state.currentRoute === '/videos/resize') {
+        const rz = syncCanvasResolution(document.getElementById('resizeCanvas'));
+        if (rz) {
+          const { ctx, w, h } = rz;
+          ctx.clearRect(0, 0, w, h);
+
+          if (state.resize.fit === 'blur') {
+            // Ambient Color-Blur Backdrop
+            const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+            bgGrad.addColorStop(0, '#FF5A36');
+            bgGrad.addColorStop(0.5, '#FFB800');
+            bgGrad.addColorStop(1, '#8B5CF6');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.fillStyle = 'rgba(255,255,255,0.18)';
+            ctx.beginPath();
+            ctx.arc(w * 0.25, h * 0.2, w * 0.45, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Centered 16:9 Inner Video Frame
+            const innerW = w * 0.9;
+            const innerH = Math.min(h * 0.85, innerW * (9 / 16));
+            ctx.save();
+            roundRectPath(ctx, (w - innerW) / 2, (h - innerH) / 2, innerW, innerH, 14);
+            ctx.clip();
+            drawCreativeMarketingFrame(ctx, w, h, t, 0);
+            ctx.restore();
+          } else if (state.resize.fit === 'poster') {
+            // Editorial Poster Frame
+            ctx.fillStyle = '#FAF8F3';
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.fillStyle = '#141413';
+            ctx.font = '800 12px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('SOLAR CUT // EDITORIAL ISSUE 26', w / 2, 24);
+
+            const innerW = w * 0.84;
+            const innerH = h * 0.64;
+            const iy = (h - innerH) / 2;
+            ctx.save();
+            roundRectPath(ctx, (w - innerW) / 2, iy, innerW, innerH, 16);
+            ctx.clip();
+            drawCreativeMarketingFrame(ctx, w, h, t, 1);
+            ctx.restore();
+
+            ctx.strokeStyle = '#141413';
+            ctx.lineWidth = 2.5;
+            roundRectPath(ctx, (w - innerW) / 2, iy, innerW, innerH, 16);
+            ctx.stroke();
+
+            ctx.fillStyle = '#FFB800';
+            roundRectPath(ctx, w / 2 - 65, h - 34, 130, 22, 11);
+            ctx.fill();
+            ctx.fillStyle = '#141413';
+            ctx.font = '700 10px "JetBrains Mono", monospace';
+            ctx.fillText('SWIPE TO SHOP ↗', w / 2, h - 19);
+          } else {
+            // Smart Crop Fill
+            drawCreativeMarketingFrame(ctx, w, h, t, 0);
+          }
+        }
+      }
+
+      requestAnimationFrame(masterRenderLoop);
+    }
+
+    // =========================================================================
+    // 12. INITIALIZE STUDIO ON WINDOW LOAD
+    // =========================================================================
+    window.addEventListener('load', () => {
+      buildFilmstripThumbnails();
+      updateCropUI();
+      updateTrimUI();
+      renderMergeDeck();
+      updateResizeStage();
+      updateConvertCalculator();
+
+      // Check initial URL hash if user navigated directly
+      const hashRoute = window.location.hash.replace('#', '');
+      if (ROUTES[hashRoute]) {
+        switchRoute(hashRoute);
+      } else {
+        switchRoute('/videos/crop');
+      }
+
+      requestAnimationFrame(masterRenderLoop);
+    });
+  </script>
+</body>
+</html>
